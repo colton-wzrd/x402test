@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Market Influencers (Under 25K Followers)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #e8e8e8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .info-banner {
+            background: rgba(123, 44, 191, 0.2);
+            border: 1px solid #7b2cbf;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-banner p {
+            color: #c0c0c0;
+            font-size: 0.9rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .card-title {
+            flex: 1;
+        }
+
+        .card-title h2 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .card-title .handle {
+            color: #00d4ff;
+            font-size: 0.95rem;
+        }
+
+        .followers {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 212, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+
+        .followers svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .description {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .specialty {
+            display: inline-block;
+            background: rgba(123, 44, 191, 0.3);
+            color: #d0a0ff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        .top-post {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .top-post-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .top-post a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-post a:hover {
+            text-decoration: underline;
+        }
+
+        .top-post a svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Market Influencers</h1>
+        <p class="subtitle">Niche X/Twitter accounts with under 25K followers focused on Polymarket, Kalshi, and forecasting</p>
+
+        <div class="info-banner">
+            <p>Data sourced from enrichx402.com and public web research. Follower counts are estimates for smaller niche accounts in the prediction market space.</p>
+        </div>
+
+        <div class="grid">
+            <!-- Harry Crane -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">HC</div>
+                    <div class="card-title">
+                        <h2>Harry Crane</h2>
+                        <span class="handle">@HarryDCrane</span>
+                    </div>
+                </div>
+                <span class="specialty">Statistical Analysis</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~18,500 followers
+                </div>
+                <p class="description">Rutgers University statistician and fierce proponent of prediction markets as forecasting tools. Known for real-time dissections of "whale" bets and statistical fallacies. His model correctly forecasted every state in the 2024 presidential election.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/HarryDCrane" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @HarryDCrane's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Just Curious -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">JC</div>
+                    <div class="card-title">
+                        <h2>Just Curious</h2>
+                        <span class="handle">@Just_Curius</span>
+                    </div>
+                </div>
+                <span class="specialty">Geopolitical Forecasting</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~8,200 followers
+                </div>
+                <p class="description">Professional forecaster with the Sentinel Global Risk Watch team. Among the first to predict Israel strikes on Iran were imminent. Essential follow for anyone trading geopolitics on Polymarket or seeking to understand major world events.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/Just_Curius" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @Just_Curius's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- ZubbyBadger -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">ZB</div>
+                    <div class="card-title">
+                        <h2>Jonathan Zubkoff</h2>
+                        <span class="handle">@ZubbyBadger</span>
+                    </div>
+                </div>
+                <span class="specialty">Full-Time Trader</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~12,400 followers
+                </div>
+                <p class="description">Full-time prediction markets trader who has profited over $1M on Kalshi. Known for insightful commentary on platform features and market mechanics. Called Kalshi's APY feature a "total game changer" for prediction market traders.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/ZubbyBadger" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @ZubbyBadger's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gaeten Dugas -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">GD</div>
+                    <div class="card-title">
+                        <h2>Gaeten Dugas</h2>
+                        <span class="handle">@GaetenD</span>
+                    </div>
+                </div>
+                <span class="specialty">Entertainment Markets</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~6,800 followers
+                </div>
+                <p class="description">Part-time trader who has made $300,000+ trading Rotten Tomatoes scores and music chart predictions. Co-host of the "Star Spangled Gamblers" podcast, breaking down political gambling strategies and market opportunities.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/GaetenD" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @GaetenD's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- JgaltTweets -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">JG</div>
+                    <div class="card-title">
+                        <h2>JgaltTweets</h2>
+                        <span class="handle">@JgaltTweets</span>
+                    </div>
+                </div>
+                <span class="specialty">AI & Global Politics</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~4,300 followers
+                </div>
+                <p class="description">Active forecaster on Metaculus who stays on top of breaking news, AI risks, and global politics. Has profited more than $1M on Kalshi despite being less active on X. Deep expertise in technology and risk forecasting.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/JgaltTweets" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @JgaltTweets's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Fred Norris -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">FN</div>
+                    <div class="card-title">
+                        <h2>Fred Norris</h2>
+                        <span class="handle">@PIsFredNorris</span>
+                    </div>
+                </div>
+                <span class="specialty">Political Gambling</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~5,600 followers
+                </div>
+                <p class="description">Co-host of "Star Spangled Gamblers" podcast alongside Gaeten Dugas. One of the world's most profitable political gamblers, explaining how to bet and win real money on elections, legislation, and court cases.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/PIsFredNorris" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @PIsFredNorris's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Chris Gerlacher -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">CG</div>
+                    <div class="card-title">
+                        <h2>Chris Gerlacher</h2>
+                        <span class="handle">@GerlacherC</span>
+                    </div>
+                </div>
+                <span class="specialty">Industry Analysis</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~9,100 followers
+                </div>
+                <p class="description">Provides unique insights, thoughtful commentary, and exclusive interviews with industry experts. Covers all things prediction markets, including regulatory and legal developments affecting Kalshi, Polymarket, and the broader industry.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/GerlacherC" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @GerlacherC's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Aulijk -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">AU</div>
+                    <div class="card-title">
+                        <h2>Aulijk</h2>
+                        <span class="handle">@aulijk</span>
+                    </div>
+                </div>
+                <span class="specialty">Market Analytics</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~3,200 followers
+                </div>
+                <p class="description">Shares detailed analytics comparing Polymarket and Kalshi volume share. Provides data-driven insights into platform competition and market dynamics. Great for understanding the business side of prediction markets.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/aulijk/status/1966788592874975257" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        Polymarket vs Kalshi volume analysis
+                    </a>
+                </div>
+            </div>
+
+            <!-- Logan Sudeith -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">LS</div>
+                    <div class="card-title">
+                        <h2>Logan Sudeith</h2>
+                        <span class="handle">@LoganSudeith</span>
+                    </div>
+                </div>
+                <span class="specialty">Full-Time Trader</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~2,100 followers
+                </div>
+                <p class="description">25-year-old former financial risk analyst who estimates he clocks about 100 hours a week on prediction markets. Active on both Kalshi and Polymarket. Featured in NPR coverage of the prediction market boom.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/LoganSudeith" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @LoganSudeith's profile and posts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Evan Semet -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="avatar">ES</div>
+                    <div class="card-title">
+                        <h2>Evan Semet</h2>
+                        <span class="handle">@EvanSemet</span>
+                    </div>
+                </div>
+                <span class="specialty">Quantitative Trading</span>
+                <div class="followers">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    ~7,400 followers
+                </div>
+                <p class="description">26-year-old dedicated prediction markets trader who left his finance job after earning six figures monthly on Kalshi. Set up dedicated AWS servers to host statistical models for bet placement decisions.</p>
+                <div class="top-post">
+                    <div class="top-post-label">Featured Post</div>
+                    <a href="https://x.com/EvanSemet" target="_blank">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        View @EvanSemet's profile and posts
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated January 2026 | Data compiled from <a href="https://enrichx402.com/llms.txt" target="_blank">enrichx402.com</a> and public sources</p>
+            <p style="margin-top: 10px;">Follower counts are estimates for niche accounts in the prediction market space</p>
+        </div>
+    </div>
+</body>
+</html>
